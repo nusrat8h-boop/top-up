@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TopupZone</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4b0098"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>:root{--pr:#4b0098;--pr2:#6a1fd0;--bg:#f1f4fd;--card:#fff;--tx:#161432;--mut:#6b6f8a;--bd:#e3e6f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+.logo{font-weight:900;font-size:22px;color:var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(75,0,152,.08)}
+.btn{padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--pr),var(--pr2));color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.btn.w{width:100%}.btn.s{padding:7px 12px;font-size:13px}.btn.r{background:#dc2626}.btn.g{background:#16a34a}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font-size:15px;margin:6px 0 10px;font-family:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0}.row input{margin:4px 0}.mut{color:var(--mut)}
+.badge{border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;background:#fef3c7;color:#92400e}
+.badge.completed,.badge.approved{background:#dcfce7;color:#15803d}.badge.cancelled,.badge.rejected{background:#fee2e2;color:#b91c1c}
+h2{font-size:19px;margin:16px 0 10px;border-left:4px solid var(--pr);padding-left:10px}
+</style>
+<style>
+body{max-width:560px;margin:auto;padding-bottom:110px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.wal{background:var(--pr);color:#fff;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer}
+main{padding:14px}
+.banner{border-radius:22px;padding:26px 20px;color:#fff;background:linear-gradient(135deg,#2a0a5e,#7b2ff7);margin-bottom:14px;box-shadow:0 12px 30px rgba(106,31,208,.35)}.banner h1{margin:0 0 6px;font-size:24px}.banner p{margin:0;opacity:.85}
+.notice b{background:var(--pr);color:#fff;padding:5px 10px;border-radius:9px;font-size:12px;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;text-align:center;cursor:pointer;transition:.2s}.item:active{transform:scale(.96)}
+.im{height:90px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(160deg,#2a0a5e,#6a1fd0)}
+.item span{display:block;padding:8px 4px;font-size:13px;font-weight:600}.item small{background:#ede4ff;color:var(--pr);font-weight:800;font-size:9px;padding:1px 6px;border-radius:6px}
+.step{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin-bottom:12px}
+.step i{font-style:normal;background:var(--pr);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{display:flex;align-items:center;gap:8px;padding:14px 10px;border:1.5px solid var(--bd);border-radius:14px;cursor:pointer;font-weight:600;font-size:14px;transition:.15s}
+.pc u{margin-left:auto;text-decoration:none;color:#f97316;font-weight:800;font-size:13px;white-space:nowrap}
+.pc s{width:20px;height:20px;border-radius:50%;background:#d0d3e0;flex:none}
+.pc.sel{border-color:var(--pr);background:rgba(106,31,208,.1);transform:scale(1.02)}.pc.sel s{background:var(--pr);box-shadow:inset 0 0 0 5px #fff}
+.pay{text-align:center;padding:26px 8px;font-weight:800}
+.back{background:none;border:0;color:var(--pr);font-weight:700;font-size:15px;padding:4px 0 10px}
+.rank{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px}.rank.cur{background:rgba(75,0,152,.1)}.rank .d{font-size:28px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stats .card{margin:0}.stats b{display:block;font-size:22px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:8px 0;z-index:6;border-radius:22px 22px 0 0}
+nav button{background:none;border:0;color:var(--mut);font-size:12px;display:flex;flex-direction:column;align-items:center;flex:1;padding:4px}nav i{font-style:normal;font-size:22px}nav .on{color:var(--pr);font-weight:700}
+nav .plus i{background:var(--pr);color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin-top:-30px;border:5px solid var(--card)}
+.lg-hero{padding:22px 20px 10px;background:linear-gradient(160deg,#fff,#efe8ff)}.lg-tag{color:var(--pr);font-size:12px;font-weight:800;letter-spacing:2px;margin:22px 0 8px}
+.lg-hero h1{font-size:44px;line-height:1;margin:0 0 12px;font-weight:900}.lg-hero h1 span{color:var(--pr)}.lg-hero p{color:var(--mut);margin:0}.lg-bar{width:60px;height:5px;border-radius:9px;background:var(--pr);margin:18px 0 6px}
+.lg-card{margin:14px;padding:16px;border:1px solid #d9cdf5;border-radius:28px;background:var(--card);box-shadow:0 14px 40px rgba(75,0,152,.12)}
+.lg-head{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:#f3eefe;border:1px solid #ddd0f7;margin-bottom:14px}.lg-head i{font-style:normal;background:var(--pr);border-radius:16px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-size:24px}.lg-head b{font-size:20px}.lg-head small,.lg-g small{color:var(--mut)}
+.lg-g{width:100%;display:flex;align-items:center;gap:14px;padding:14px;border:1.5px solid #c9b8f0;border-radius:20px;background:var(--card);text-align:left;cursor:pointer;font-family:inherit;font-size:16px}.lg-g div{flex:1}.lg-g span{background:#ece4fc;color:var(--pr);border-radius:12px;padding:10px 14px;font-weight:800}
+.lg-or{text-align:center;margin:18px 0;border-top:1px solid var(--bd);position:relative}.lg-or span{position:relative;top:-9px;background:var(--card);padding:0 12px;font-size:12px;letter-spacing:1px;color:var(--mut)}
+.lg-card label{font-weight:700;font-size:17px}.lg-in{display:flex;align-items:center;gap:10px;border:1.5px solid var(--bd);border-radius:18px;padding:0 14px;margin:8px 0 14px;background:var(--bg)}.lg-in i{font-style:normal}.lg-in input{border:0;background:none;margin:0;padding:16px 0;outline:0}
+.lg-b{display:flex;justify-content:space-around;margin-top:18px;font-size:14px;color:var(--mut);text-align:center}.lg-b i{display:block;font-style:normal;background:#f1eafd;border-radius:50%;width:48px;height:48px;line-height:48px;margin:0 auto 6px;color:var(--pr);font-size:20px}
+.slider{position:relative;overflow:hidden;border-radius:18px;margin-bottom:14px;aspect-ratio:20/9;background:#2a0a5e;touch-action:pan-y}
+.track{display:flex;height:100%;transition:transform .5s}.track>*{flex:0 0 100%;height:100%}.track img{width:100%;height:100%;object-fit:cover;display:block}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}.dots i{width:22px;height:5px;border-radius:9px;background:rgba(255,255,255,.45);cursor:pointer}.dots i.on{background:#fff}
+.ntc{display:flex;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:12px}.ntc b{background:var(--pr);color:#fff;padding:14px;font-size:13px;letter-spacing:1px}
+.mq{flex:1;overflow:hidden;white-space:nowrap}.mq span{display:inline-block;padding-left:100%;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+.ntc button{border:0;background:var(--pr);color:#fff;width:32px;height:32px;border-radius:50%;margin:0 8px;flex:none;cursor:pointer}
+.sup{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.sup a{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--pr),var(--pr2));color:#fff;text-decoration:none;border-radius:12px;padding:10px 12px}
+.sup i{font-style:normal;background:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex:none}.sup small{display:block;opacity:.75;font-size:11px}
+.im{height:auto;aspect-ratio:1}
+.fab{position:fixed;right:max(14px,calc(50% - 266px));bottom:100px;width:56px;height:56px;border-radius:50%;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 0 0 7px rgba(106,31,208,.2);z-index:6}
+.hr{display:flex;align-items:center;gap:8px}.av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--pr);cursor:pointer}
+.pop{position:fixed;inset:0;background:rgba(10,5,30,.65);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.pop>div{background:var(--card);border-radius:22px;padding:22px;width:100%;max-width:360px;max-height:85vh;overflow:auto;text-align:center}
+.pop img{max-width:140px;max-height:140px;object-fit:contain;border-radius:16px}.pop p{white-space:pre-line;line-height:1.6;overflow-wrap:anywhere}
+.pop .btn{display:block;width:100%;margin-top:8px;text-decoration:none}
+</style></head><body><div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>if(typeof firebase==="undefined"){document.body.innerHTML="<div style=\"font-family:sans-serif;padding:30px;text-align:center\"><h3>Firebase লোড হয়নি</h3><p>এই ফাইলটি Claude এর প্রিভিউতে চলবে না। নিজের হোস্টিং (GitHub Pages / Netlify / Firebase Hosting) এ আপলোড করে খুলুন।</p></div>";throw new Error("firebase missing")}
+const firebaseConfig={apiKey:"AIzaSyCRV1Nal3Xkn_-C4pLN7dx6BvWdtfwZDBU",authDomain:"tip-uppro.firebaseapp.com",databaseURL:"https://tip-uppro-default-rtdb.europe-west1.firebasedatabase.app",projectId:"tip-uppro",storageBucket:"tip-uppro.firebasestorage.app",messagingSenderId:"3606851158",appId:"1:3606851158:web:8f30ac5575d1dc33de55f7"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const inc=firebase.firestore.FieldValue.increment,ts=firebase.firestore.FieldValue.serverTimestamp;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dt=t=>t&&t.toDate?t.toDate().toLocaleString("en-GB"):"";
+function toast(t){const e=document.createElement("div");e.textContent=t;e.style.cssText="position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:12px;z-index:99";document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function googleLogin(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>toast(e.message))}
+</script>
+<script>
+const RANKS=[["Bronze","🥉",0,100],["Silver","🥈",101,1000],["Gold","🥇",1001,5000],["Platinum","💠",5001,10000],["Diamond","💎",10001,25000],["Heroic","🦅",25001,50000]];
+let BN=[],slide=0,noNotice=false,U=null,ME={balance:0},ST={name:"TopupZone"},PR=[],OR=[],DP=[],page="home",sel=0,pick=-1,pidv="",amtv="",trxv="",mth="bKash",codev="",unsub=[];
+const byDate=(a,b)=>((b.createdAt&&b.createdAt.seconds)||9e9)-((a.createdAt&&a.createdAt.seconds)||9e9);
+const list=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+const spend=()=>OR.filter(o=>o.status!="cancelled").reduce((a,o)=>a+o.price,0);
+const rk=()=>{let i=0;RANKS.forEach((x,k)=>{if(spend()>=x[2])i=k});return i};
+db.collection("settings").doc("site").get().then(s=>{if(s.exists){ST=s.data();draw()}}).catch(()=>{});
+auth.onAuthStateChanged(async u=>{
+ unsub.forEach(f=>f());unsub=[];U=u;if(!u)return draw();
+ const r=db.collection("users").doc(u.uid);
+ try{if(!(await r.get()).exists)await r.set({name:u.displayName||(u.email||"").split("@")[0],email:u.email||"",photo:u.photoURL||"",balance:0,createdAt:ts()})}catch(e){toast(e.message)}
+ unsub.push(r.onSnapshot(s=>{ME=s.data()||ME;draw()}));payCheck();
+ unsub.push(db.collection("settings").doc("site").onSnapshot(s=>{ST=s.data()||ST;draw()}));
+ unsub.push(db.collection("settings").onSnapshot(s=>{BN=list(s).filter(b=>/^banner\d+$/.test(b.id)&&b.img).sort((a,b)=>a.id.slice(6)-b.id.slice(6));draw()}));
+ unsub.push(db.collection("products").onSnapshot(s=>{PR=list(s).filter(p=>p.active!==false).sort((a,b)=>(a.order||0)-(b.order||0));draw()}));
+ unsub.push(db.collection("orders").where("uid","==",u.uid).onSnapshot(s=>{OR=list(s).sort(byDate);draw()}));
+ unsub.push(db.collection("deposits").where("uid","==",u.uid).onSnapshot(s=>{DP=list(s).sort(byDate);draw()}));
+});
+function go(p){page=p;draw();scrollTo(0,0)}
+function openP(i){sel=i;pick=-1;go("prod")}
+async function buy(){
+ const p=PR[sel],k=p&&(p.packages||[])[pick];
+ if(!k)return toast("প্যাকেজ বাছুন");
+ if(ME.blocked)return toast("আপনার অ্যাকাউন্ট বন্ধ আছে");
+ if(!/^\d{6,14}$/.test(pidv))return toast("সঠিক Player ID দিন");
+ if((ME.balance||0)<k.price){toast("ব্যালেন্স কম, টাকা যোগ করুন");return go("add")}
+ try{const b=db.batch(),or=db.collection("orders").doc();
+  b.set(or,{uid:U.uid,userName:U.displayName||"",productId:p.id,productName:p.name,pkg:k.n,pkgIndex:pick,price:k.price,playerId:pidv,status:"pending",createdAt:ts()});
+  b.update(db.collection("users").doc(U.uid),{balance:inc(-k.price),lastOrder:or.id});
+  await b.commit();pidv="";toast("অর্ডার হয়েছে ✓");go("orders")}catch(e){toast(e.message)}}
+async function deposit(){
+ if(ME.blocked)return toast("আপনার অ্যাকাউন্ট বন্ধ আছে");
+ const a=+amtv,min=+ST.minDeposit||10;if(!(a>=min))return toast("কমপক্ষে ৳"+min);if(trxv.length<6)return toast("TrxID দিন");
+ try{await db.collection("deposits").add({uid:U.uid,userName:U.displayName||"",amount:a,method:methods().includes(mth)?mth:methods()[0],trx:trxv.trim(),status:"pending",createdAt:ts()});amtv=trxv="";toast("রিকোয়েস্ট পাঠানো হয়েছে");draw()}catch(e){toast(e.message)}}
+async function redeem(){
+ const c=codev.trim().toUpperCase();if(!c)return toast("কোড দিন");
+ try{const cr=db.collection("codes").doc(c),s=await cr.get();
+  if(!s.exists||s.data().used)return toast("কোডটি সঠিক নয় বা ব্যবহার হয়ে গেছে");
+  const b=db.batch();b.update(cr,{used:true,usedBy:U.uid});
+  b.update(db.collection("users").doc(U.uid),{balance:inc(s.data().value),lastRedeem:c});
+  await b.commit();codev="";toast("৳"+s.data().value+" যোগ হয়েছে ✓");draw()}catch(e){toast("Redeem ব্যর্থ: "+e.message)}}
+const url=u=>/^https?:\/\//i.test(u||"")?esc(u):"";
+const slides=()=>BN.length?BN:ST.bannerImg?[{img:ST.bannerImg}]:[];
+function slider(){const a=slides();
+ if(!a.length)return `<div class="banner"><h1>${esc(ST.bannerTitle||"দেশের সেরা দামে টপআপ!")}</h1><p>${esc(ST.bannerSub||"")}</p></div>`;
+ slide%=a.length;
+ return `<div class="slider" ontouchstart="tx=event.touches[0].clientX" ontouchend="swipe(event.changedTouches[0].clientX-tx)"><div class="track" style="transform:translateX(-${slide*100}%)">${a.map(b=>url(b.link)?`<a href="${url(b.link)}" target="_blank" rel="noopener"><img src="${esc(b.img)}" alt=""></a>`:`<div><img src="${esc(b.img)}" alt=""></div>`).join("")}</div>${a.length>1?`<div class="dots">${a.map((b,i)=>`<i class="${i==slide?"on":""}" onclick="show(${i})"></i>`).join("")}</div>`:""}</div>`}
+let tx=0,timer=null;
+function show(i){const n=slides().length;if(!n)return;slide=(i+n)%n;
+ const t=$(".track");if(t)t.style.transform=`translateX(-${slide*100}%)`;
+ document.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k==slide));restart()}
+function swipe(d){if(Math.abs(d)>40)show(slide+(d<0?1:-1))}
+function restart(){clearInterval(timer);timer=setInterval(()=>{if(page=="home")show(slide+1)},4000)}
+restart();
+function homeView(){
+ const card=(p,i)=>`<div class="item" onclick="openP(${i})"><div class="im">${lg(p)}</div><span>${esc(p.name)}${p.tag?`<br><small>${esc(p.tag)}</small>`:""}</span></div>`;
+ const groups=new Map();PR.forEach((p,i)=>{const c=p.category||ST.sectionTitle||"Topup";if(!groups.has(c))groups.set(c,[]);groups.get(c).push(card(p,i))});
+ const sup=(link,icon,small,label)=>url(link)?`<a href="${url(link)}" target="_blank" rel="noopener"><i>${icon}</i><div><small>${small}</small><b>${label}</b></div></a>`:"";
+ const links=sup(ST.telegram,"✈️","SUPPORT","Telegram")+sup(ST.group,"👥","GROUP","Join Group");
+ return `${ST.notice&&!noNotice?`<div class="ntc"><b>NOTICE</b><div class="mq"><span style="animation-delay:-${(Date.now()%18000)/1000}s">${esc(ST.notice)}</span></div><button onclick="noNotice=true;draw()" aria-label="close">✕</button></div>`:""}
+ ${slider()}
+ ${links?`<div class="sup">${links}</div>`:""}
+ ${[...groups].map(([c,x])=>`<h2>${esc(c)}</h2><div class="grid">${x.join("")}</div>`).join("")||'<p class="mut">কোনো প্রোডাক্ট নেই</p>'}
+ ${ST.support?`<div class="card" style="margin-top:14px">${esc(ST.support)}</div>`:""}
+ ${url(ST.telegram)?`<a class="fab" href="${url(ST.telegram)}" target="_blank" rel="noopener" aria-label="Support">🎧</a>`:""}`}
+let popShown=false;
+function popup(){
+ if(popShown||!ST.popupOn)return;popShown=true;
+ const img=ST.popupImg||ST.logo,link=/^https?:\/\//i.test(ST.popupLink||"")?ST.popupLink:"",e=document.createElement("div");
+ e.className="pop";
+ e.innerHTML=`<div role="dialog" aria-modal="true">${img?`<img src="${esc(img)}" alt="">`:""}<h3>${esc(ST.popupTitle||"নোটিশ")}</h3><p>${esc(ST.popupText||"")}</p>${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${esc(ST.popupBtn||"বিস্তারিত দেখুন")}</a>`:""}<button class="btn r">বন্ধ করুন</button></div>`;
+ e.querySelector("button").onclick=()=>e.remove();
+ document.body.appendChild(e)}
+function view(){
+ if(page=="home")return homeView();
+ if(page=="prod"){const p=PR[sel];if(!p)return "";const k=(p.packages||[])[pick];return `<button class="back" onclick="go('home')">← ফিরে যান</button>
+ <div class="banner"><h1>${p.img?`<img src="${esc(p.img)}" style="width:46px;height:46px;border-radius:12px;vertical-align:middle;object-fit:cover">`:esc(p.emoji||"")} ${esc(p.name)}</h1><p>${esc(p.tag||"Instant Delivery")}</p></div>
+ <div class="card"><div class="step"><i>1</i>Select Recharge</div><div class="pg">${(p.packages||[]).map((x,i)=>`<div class="pc${i==pick?" sel":""}" onclick="pick=${i};draw()"><s></s>${esc(x.n)}<u>${x.price} TK</u></div>`).join("")}</div></div>
+ <div class="card"><div class="step"><i>2</i>Account Info</div><input value="${esc(pidv)}" oninput="pidv=this.value" inputmode="numeric" placeholder="এখানে গেমের আইডি কোড দিন"></div>
+ <div class="card"><div class="step"><i>3</i>Select one option</div><div class="pg"><div class="pc sel pay" style="justify-content:center"><s></s>Wallet Pay</div><div class="pc pay" style="justify-content:center" onclick="go('add')">Instant Pay<br>bKash · Nagad</div></div>
+ <div class="row"><span class="mut">আপনার অ্যাকাউন্ট ব্যালেন্স</span><b>৳ ${ME.balance||0}</b></div><div class="row"><span class="mut">প্রয়োজন</span><b>৳ ${k?k.price:0}</b></div><button class="btn w" onclick="buy()">Buy Now</button></div>`}
+ if(page=="orders")return `<h2>My Orders</h2>${OR.map(o=>`<div class="card"><div class="row"><b>#${o.id.slice(0,6).toUpperCase()}</b><span class="badge ${o.status}">${o.status}</span></div><div class="row"><span class="mut">Date</span>${dt(o.createdAt)}</div><div class="row"><span class="mut">Package</span><b>${esc(o.productName)} – ${esc(o.pkg)}</b></div><div class="row"><span class="mut">Total</span><b>৳${o.price}</b></div><div class="row"><span class="mut">Player ID</span><b>${esc(o.playerId)}</b></div></div>`).join("")||'<p class="mut">কোনো অর্ডার নেই</p>'}`;
+ if(page=="add")return `<div class="banner"><h1>Add Money</h1><p>অটো পেমেন্টে সাথে সাথে ব্যালেন্স যোগ হয়</p></div>
+ <div class="card"><div class="step"><i>⚡</i>অটো পেমেন্ট</div><input type="number" value="${esc(payAmt)}" oninput="payAmt=this.value" placeholder="৳ পরিমাণ"><button class="btn w" onclick="autoPay()">Pay Now</button></div>
+ <h2>ম্যানুয়াল পেমেন্ট</h2><p class="mut">অ্যাডমিন অ্যাপ্রুভ করলে ব্যালেন্স যোগ হবে</p>
+ <div class="card">${ST.payNumber?`<p>এই নম্বরে Send Money করুন: <b>${esc(ST.payNumber)}</b></p>`:""}
+ ${ST.payNote?`<p class="mut">${esc(ST.payNote)}</p>`:""}
+ <select onchange="mth=this.value">${methods().map(m=>`<option${m==mth?" selected":""}>${esc(m)}</option>`).join("")}</select>
+ <input type="number" value="${esc(amtv)}" oninput="amtv=this.value" placeholder="৳ পরিমাণ"><input value="${esc(trxv)}" oninput="trxv=this.value" placeholder="Transaction ID"><button class="btn w" onclick="deposit()">Submit</button></div>
+ <h2>History</h2>${DP.map(d=>`<div class="card row"><span>${esc(d.method)} ৳${d.amount}<br><small class="mut">${dt(d.createdAt)}</small></span><span class="badge ${d.status}">${d.status}</span></div>`).join("")}`;
+ if(page=="codes")return `<h2>Redeem Code</h2><div class="card"><input value="${esc(codev)}" oninput="codev=this.value" placeholder="কোড লিখুন"><button class="btn w" onclick="redeem()">Redeem</button></div>`;
+ const r=rk();return `<div class="card" style="text-align:center">${U.photoURL?`<img src="${esc(U.photoURL)}" width="80" height="80" style="border-radius:50%">`:""}<h2 style="border:0;margin:6px 0">${esc(U.displayName||(U.email||"").split("@")[0])}</h2><div class="mut">${esc(U.email||"")}</div><p>${RANKS[r][1]} <b>${RANKS[r][0]} Member</b></p><div style="font-size:30px;font-weight:800">৳ ${ME.balance||0}</div><br><button class="btn w" onclick="go('add')">Add Money</button></div>
+ <div class="stats"><div class="card"><span class="mut">ORDERS</span><b>${OR.length}</b></div><div class="card"><span class="mut">TOTAL SPEND</span><b>${spend()} Tk</b></div></div>
+ <h2>Rank Journey</h2><div class="card">${RANKS.map((x,i)=>`<div class="rank${i==r?" cur":""}"><span class="d">${x[1]}</span><div style="flex:1"><b>${x[0]}</b><br><small class="mut">${x[2]} – ${x[3]} Tk</small></div><span>${i<r?"✓ Unlocked":i==r?"Current":"🔒 Locked"}</span></div>`).join("")}</div><button class="btn w r" onclick="auth.signOut()">Logout</button>`;}
+let lm="in",em="",pw="",showPw=false;
+const G='<svg width="26" height="26" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.2C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
+function errMsg(e){const m={"auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড ভুল","auth/wrong-password":"ইমেইল বা পাসওয়ার্ড ভুল","auth/user-not-found":"ইমেইল বা পাসওয়ার্ড ভুল","auth/invalid-email":"ইমেইল সঠিক নয়","auth/email-already-in-use":"এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন","auth/operation-not-allowed":"Firebase এ Email/Password সাইন-ইন চালু করুন","auth/too-many-requests":"অনেকবার চেষ্টা হয়েছে, একটু পরে আবার করুন"};return m[e.code]||e.message}
+async function emailAuth(){
+ if(!em||!pw)return toast("ইমেইল ও পাসওয়ার্ড দিন");
+ try{if(lm=="up")await auth.createUserWithEmailAndPassword(em.trim(),pw);else await auth.signInWithEmailAndPassword(em.trim(),pw)}catch(e){toast(errMsg(e))}}
+async function forgot(){if(!em)return toast("আগে ইমেইল লিখুন");try{await auth.sendPasswordResetEmail(em.trim());toast("রিসেট লিংক ইমেইলে পাঠানো হয়েছে")}catch(e){toast(errMsg(e))}}
+function loginView(){return `<div class="lg-hero"><div class="logo">${brand()}</div><div class="lg-tag">● SECURE ACCOUNT ACCESS</div><h1>${lm=="in"?"Welcome<br><span>Back</span>":"Create<br><span>Account</span>"}</h1><p>Fast, secure and simple access to your ${esc(ST.name||"TopupZone")} account.</p><div class="lg-bar"></div></div>
+<div class="lg-card"><div class="lg-head"><i>🛡️</i><div><b>${lm=="in"?"Sign in to continue":"নতুন অ্যাকাউন্ট খুলুন"}</b><br><small>Access your account securely</small></div></div>
+<button class="lg-g" onclick="googleLogin()">${G}<div><b>Continue with Google</b><br><small>Quick and secure sign in</small></div><span>→</span></button>
+<div class="lg-or"><span>OR CONTINUE WITH EMAIL</span></div>
+<label>Email address</label><div class="lg-in"><i>✉️</i><input type="email" value="${esc(em)}" oninput="em=this.value" placeholder="Enter your email" autocomplete="email"></div>
+<label>Password</label><div class="lg-in"><i>🔒</i><input type="${showPw?"text":"password"}" value="${esc(pw)}" oninput="pw=this.value" placeholder="Enter your password" autocomplete="current-password"><i style="cursor:pointer" onclick="showPw=!showPw;draw()">${showPw?"🙈":"👁️"}</i></div>
+<button class="btn w" style="padding:16px;font-size:17px" onclick="emailAuth()">${lm=="in"?"Sign In":"Create Account"}</button>
+<div class="row" style="margin-top:12px;font-size:14px"><a href="#" onclick="forgot();return false">পাসওয়ার্ড ভুলে গেছেন?</a><a href="#" onclick="lm=lm=='in'?'up':'in';draw();return false">${lm=="in"?"নতুন অ্যাকাউন্ট":"লগইনে ফিরুন"}</a></div>
+<div class="lg-b"><div><i>⚡</i>Fast</div><div><i>✓</i>Secure</div><div><i>♥</i>Trusted</div></div></div>`}
+const methods=()=>{const m=String(ST.methods||"").split(",").map(x=>x.trim()).filter(Boolean);return m.length?m:["bKash","Nagad","Rocket","Upay"]};
+const brand=()=>ST.logo?`<img src="${esc(ST.logo)}" alt="${esc(ST.name||"TopupZone")}" style="height:34px;max-width:180px;object-fit:contain;vertical-align:middle">`:esc(ST.name||"TopupZone");
+function theme(){const r=document.documentElement.style;if(/^#[0-9a-f]{6}$/i.test(ST.color||"")){r.setProperty("--pr",ST.color);r.setProperty("--pr2",ST.color)}document.title=ST.name||"TopupZone"}
+const lg=p=>p.img?`<img src="${esc(p.img)}" style="width:100%;height:100%;object-fit:cover">`:esc(p.emoji||"💎");
+addEventListener("beforeinstallprompt",e=>e.preventDefault());
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+function draw(){
+ theme();popup();
+ const A=$("#app");
+ if(!U){A.innerHTML=loginView();return}
+ const T=[["home","🏠","Home"],["orders","🛍️","My Orders"],["add","+","Add Money"],["codes","🎟️","Redeem"],["acc","👤","My Account"]];
+ A.innerHTML=`<header><div class="logo">${brand()}</div><div class="hr"><div class="wal" onclick="go('add')">৳ ${ME.balance||0}</div>${U.photoURL?`<img class="av" src="${esc(U.photoURL)}" alt="" onclick="go('acc')">`:""}</div></header><main>${view()}</main><nav>${T.map(t=>`<button class="${t[0]==page||(page=="prod"&&t[0]=="home")?"on ":""}${t[0]=="add"?"plus":""}" onclick="go('${t[0]}')"><i>${t[1]}</i>${t[2]}</button>`).join("")}</nav>`}
+const api=async(n,b)=>{const t=await U.getIdToken(),r=await fetch("/.netlify/functions/"+n,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify(b)}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"ব্যর্থ");return j};
+let payAmt="",paying=false;
+async function autoPay(){
+ if(ME.blocked)return toast("আপনার অ্যাকাউন্ট বন্ধ আছে");
+ const a=Math.floor(+payAmt),min=+ST.minDeposit||10;
+ if(!(a>=min))return toast("কমপক্ষে ৳"+min);
+ if(paying)return;paying=true;toast("পেমেন্ট পেজ খোলা হচ্ছে...");
+ try{const r=await api("create-payment",{amount:a});location.href=r.url}
+ catch(e){toast(e.message)}paying=false}
+async function payCheck(){
+ const p=new URLSearchParams(location.search),s=p.get("pay"),trx=p.get("trx");if(!s)return;
+ history.replaceState(null,"",location.pathname);go("add");
+ if(s=="ok")return toast("পেমেন্ট সফল, ব্যালেন্স যোগ হয়েছে ✓");
+ if(s=="pending"&&trx){toast("পেমেন্ট যাচাই হচ্ছে...");
+  for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,5000));
+   try{const r=(await api("check-payment",{transactionId:trx})).result;
+    if(r=="ok")return toast("পেমেন্ট সফল, ব্যালেন্স যোগ হয়েছে ✓");if(r=="failed")break}catch(e){}}}
+ toast("পেমেন্ট সম্পন্ন হয়নি। টাকা কেটে থাকলে সাপোর্টে জানান")}
+draw();
+</script></body></html>
